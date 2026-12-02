@@ -1,0 +1,15 @@
+{
+  "id": "sajilck/v21-dev-infer-v2",
+  "title": "v21 dev infer v2",
+  "code_file": "infer_dev.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["sajilck/mal-v21-phase0-inputs"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
