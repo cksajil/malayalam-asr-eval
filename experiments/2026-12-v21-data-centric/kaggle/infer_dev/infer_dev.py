@@ -82,8 +82,13 @@ if rows:
     print(f"resuming at {len(rows)}/{len(dev)}", flush=True)
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
-processor = WhisperProcessor.from_pretrained(MODEL_ID)
-model = WhisperForConditionalGeneration.from_pretrained(MODEL_ID, torch_dtype=torch.float32).eval().to(device)
+# The HF repo is gated and the kernel has no token, so load the 10k-step checkpoint from the
+# attached Kaggle dataset sajilck/mal-whisper-v2-model when it is present.
+local_ckpts = glob.glob("/kaggle/input/**/whisper-small-malayalam-v2/checkpoint-10000/model.safetensors", recursive=True)
+MODEL_SRC = os.path.dirname(local_ckpts[0]) if local_ckpts else MODEL_ID
+print(f"loading weights from {MODEL_SRC}", flush=True)
+processor = WhisperProcessor.from_pretrained(MODEL_SRC)
+model = WhisperForConditionalGeneration.from_pretrained(MODEL_SRC, torch_dtype=torch.float32).eval().to(device)
 gc = model.generation_config
 patched_from = None
 if not getattr(gc, "lang_to_id", None):
@@ -130,7 +135,7 @@ for k in range(len(rows), len(dev)):
 
 pd.DataFrame(rows).to_csv(out_csv, index=False)
 info = {
-    "tag": TAG, "model_id": MODEL_ID, "n_clips": len(rows), "dev_sha256": sha,
+    "tag": TAG, "model_id": MODEL_ID, "model_src": MODEL_SRC, "n_clips": len(rows), "dev_sha256": sha,
     "decoding": {"num_beams": 1, "do_sample": False, "max_new_tokens": MAX_NEW_TOKENS,
                  "language": "ml", "task": "transcribe", "dtype": "float32"},
     "generation_config_borrowed_from": patched_from,

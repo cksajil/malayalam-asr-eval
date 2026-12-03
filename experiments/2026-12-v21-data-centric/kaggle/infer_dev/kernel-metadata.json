@@ -8,7 +8,10 @@
   "enable_gpu": true,
   "enable_tpu": false,
   "enable_internet": true,
-  "dataset_sources": ["sajilck/mal-v21-phase0-inputs"],
+  "dataset_sources": [
+    "sajilck/mal-v21-phase0-inputs",
+    "sajilck/mal-whisper-v2-model"
+  ],
   "competition_sources": [],
   "kernel_sources": [],
   "model_sources": []
