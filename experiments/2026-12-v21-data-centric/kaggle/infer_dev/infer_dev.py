@@ -17,7 +17,7 @@ import time
 
 INPUT_GLOB = "/kaggle/input/**/mlasr_eval/__init__.py"
 MODEL_ID = os.environ.get("MODEL_ID", "sajilck/whisper-small-malayalam-v2")
-TAG = os.environ.get("RUN_TAG", "whisper-v2")
+TAG = os.environ.get("RUN_TAG", "whisper-v2-tf4463")
 MAX_NEW_TOKENS = 444
 CHECKPOINT_EVERY = 100
 EXPECTED_DEV_ROWS = 2453
@@ -37,10 +37,24 @@ else:
         z.extractall(ROOT)
 sys.path.insert(0, ROOT)
 
+# Pin the library version behind the published v2 numbers (transformers 4.46.3). Kaggle ships
+# a newer transformers, so install the pin into a private folder and put it first on sys.path.
+import subprocess  # noqa: E402
+
+TRANSFORMERS_PIN = "4.46.3"
+PIN_DIR = "/kaggle/working/tf_pin"
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", PIN_DIR, "--no-deps",
+                f"transformers=={TRANSFORMERS_PIN}", "tokenizers==0.20.3",
+                "huggingface_hub>=0.23.2,<1.0"], check=True)
+sys.path.insert(0, PIN_DIR)
+
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import torch  # noqa: E402
 import transformers  # noqa: E402
+
+if transformers.__version__ != TRANSFORMERS_PIN:
+    raise RuntimeError(f"transformers {transformers.__version__} loaded, expected {TRANSFORMERS_PIN}")
 from transformers import GenerationConfig, WhisperForConditionalGeneration, WhisperProcessor  # noqa: E402
 
 from mlasr_eval.data import SR, clean_pool, decode_audio, load_test_split  # noqa: E402
