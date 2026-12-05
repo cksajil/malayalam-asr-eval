@@ -136,10 +136,15 @@ def word_ops(ref: str, hyp: str):
 def utterance_class(row) -> str:
     ref_n = len(norm_ml(row.ref).split())
     hyp_n = len(norm_ml(row.hyp).split())
+    if norm_ml(row.ref) == norm_ml(row.hyp):
+        return "exact"
     if not norm_ml(row.hyp):
         return "empty"
     if metrics.is_loop(norm_ml(row.hyp)):
         return "loop"
+    if row.n_tokens >= CAP - 4:
+        # Hit the decoder cap: the reference may need more tokens than the cap allows.
+        return "cap_hit"
     if ref_n >= TRUNC_MIN_REF and hyp_n < TRUNC_RATIO * ref_n:
         return "truncated"
     if has_number(row.ref) or has_number(row.hyp):
@@ -195,6 +200,7 @@ def summarise(df: pd.DataFrame, ops: pd.DataFrame) -> dict:
             "raw_WER": metrics.corpus_wer(g, "raw"),
             "WER_pts_by_cat": {c: 100 * n / n_src for c, n in o.groupby("cat").n_err.sum().items()} if len(o) else {},
             "truncated": int((g.utt_class == "truncated").sum()),
+            "cap_hit": int((g.utt_class == "cap_hit").sum()),
             "loops": int((g.utt_class == "loop").sum()),
             "empty": int((g.utt_class == "empty").sum()),
         }

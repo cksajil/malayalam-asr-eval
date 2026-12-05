@@ -25,7 +25,7 @@ paired-bootstrap 95% CI that excludes 0.
 
 | Phase | Status | Doc |
 |---|---|---|
-| 0 Dev set + error analysis | in progress | `docs/v2.1_error_analysis.md` |
+| 0 Dev set + error analysis | done (dev WER 29.2%, CER 5.04%) | `docs/v2.1_error_analysis.md` |
 | 1 canonicalise() | not started | |
 | 2 Noisy-label audit | not started | |
 | 3 Ablations | not started | |
