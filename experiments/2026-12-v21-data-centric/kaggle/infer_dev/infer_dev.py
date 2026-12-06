@@ -42,7 +42,7 @@ sys.path.insert(0, ROOT)
 import subprocess  # noqa: E402
 
 TRANSFORMERS_PIN = "4.46.3"
-PIN_DIR = "/kaggle/working/tf_pin"
+PIN_DIR = "/tmp/tf_pin"  # outside /kaggle/working so it is not downloaded as kernel output
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", PIN_DIR, "--no-deps",
                 f"transformers=={TRANSFORMERS_PIN}", "tokenizers==0.20.3",
                 "huggingface_hub>=0.23.2,<1.0"], check=True)
