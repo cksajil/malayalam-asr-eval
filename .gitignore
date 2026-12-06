@@ -7,3 +7,4 @@ eval_data/
 results/*/*/partial.csv
 .venv/
 venv/
+experiments/*/results/*/tf_pin/
