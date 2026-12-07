@@ -81,7 +81,14 @@ sample = pd.concat(parts).sort_values(["shard", "row"]).reset_index(drop=True)
 sample.to_csv(SAMPLE_CSV, index=False)
 print(f"sample: {len(sample)} rows  {sample.source.value_counts().to_dict()}", flush=True)
 
-# 3. Resume: rows already transcribed are skipped.
+# 3. Resume: rows already transcribed are skipped. A previous session's checkpoint is attached as
+# the dataset sajilck/mal-v21-train-audit-partial; copy it in so its rows count as done.
+if not os.path.exists(OUT_CSV):
+    prev = glob.glob("/kaggle/input/**/train_audit_per_utterance.csv", recursive=True)
+    if prev:
+        import shutil
+        shutil.copy(prev[0], OUT_CSV)
+        print(f"resuming from {prev[0]}", flush=True)
 done = pd.read_csv(OUT_CSV, keep_default_na=False) if os.path.exists(OUT_CSV) else None
 rows = done.to_dict("records") if done is not None else []
 done_keys = {(r["shard"], int(r["row"])) for r in rows}
