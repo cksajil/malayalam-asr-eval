@@ -110,15 +110,24 @@ todo = sample[[(s, r) not in done_keys for s, r in zip(sample["shard"], sample["
 t_run = time.time()
 n_done = len(rows)
 for shard, g in todo.groupby("shard", sort=True):
-    with fs.open(f"{DATASET}/data/{shard}", "rb") as f:
-        pf = pq.ParquetFile(f)
-        # Row groups that hold at least one sampled row.
-        bounds = np.cumsum([pf.metadata.row_group(i).num_rows for i in range(pf.num_row_groups)])
-        starts = np.concatenate([[0], bounds[:-1]])
-        needed = [i for i in range(pf.num_row_groups)
-                  if ((g.row >= starts[i]) & (g.row < bounds[i])).any()]
-        tbl = pf.read_row_groups(needed, columns=["audio"]).to_pandas()
-        first_row = int(starts[needed[0]])
+    # The HF CDN sometimes times out mid-read: retry the whole shard read a few times.
+    for attempt in range(1, 6):
+        try:
+            with fs.open(f"{DATASET}/data/{shard}", "rb") as f:
+                pf = pq.ParquetFile(f)
+                # Row groups that hold at least one sampled row.
+                bounds = np.cumsum([pf.metadata.row_group(i).num_rows for i in range(pf.num_row_groups)])
+                starts = np.concatenate([[0], bounds[:-1]])
+                needed = [i for i in range(pf.num_row_groups)
+                          if ((g.row >= starts[i]) & (g.row < bounds[i])).any()]
+                tbl = pf.read_row_groups(needed, columns=["audio"]).to_pandas()
+                first_row = int(starts[needed[0]])
+            break
+        except Exception as e:  # network errors from the HF CDN
+            print(f"read failed for {shard} (attempt {attempt}): {e}", flush=True)
+            if attempt == 5:
+                raise
+            time.sleep(30 * attempt)
     for r in g.itertuples():
         audio = tbl.audio.iloc[int(r.row) - first_row]
         wav = decode_audio(audio)
