@@ -1,0 +1,7 @@
+source,n,mean_cer,median_cer,gt03,gt05,gt07,gt05_cap_hit,gt05_empty
+commonvoice,2000,0.024,0.0,11,1,1,0,0
+imasc,2000,0.009,0.0,0,0,0,0,0
+indictts,2000,0.013,0.0,0,0,0,0,0
+openslr63,2000,0.023,0.0,3,2,1,1,0
+shrutilipi,2000,0.026,0.0,10,0,0,0,0
+smc,1385,0.027,0.0,11,0,0,0,0
