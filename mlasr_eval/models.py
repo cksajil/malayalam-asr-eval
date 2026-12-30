@@ -36,6 +36,15 @@ MODELS: dict[str, dict] = {
         role="competitor", params="244M", overlap_sources=["commonvoice"],
         overlap="Card lists Common Voice 13; commonvoice test sentences may overlap its training data."),
 
+    "tinyasr-ml": dict(
+        adapter="tinyasr", model_id="TelegramMessenger/TinyASR", kwargs=dict(lang="ml", beam=1),
+        role="competitor (tiny on-device engine, CPU)", params="INT4 Zipformer, ~37 MiB shared tzf",
+        license="Apache-2.0", overlap_sources=[],
+        overlap="dkaraush/tinyasr, Apache-2.0. Malayalam is one language of the shared ta-te-kn-ml checkpoint "
+                "(Tamil, Telugu, Kannada, Malayalam). The README says the models are trained mainly on YODAS v3 "
+                "(CC BY 3.0) and lists no per-language training breakdown, so overlap with any of our sources "
+                "cannot be ruled out or confirmed. Its own README table reports FLEURS and Common Voice 17 numbers, "
+                "which we have not checked."),
     "koyal": dict(
         adapter="nemo_asr", model_id="adalat-ai/koyal-ml-120m-1.0",
         role="competitor (rich transcription)", params="120M", license="CC-BY-4.0",
@@ -77,6 +86,7 @@ ADAPTERS = {
     "indic_conformer": ("mlasr_eval.adapters.indic_conformer", "IndicConformer"),
     "wav2vec2_ctc": ("mlasr_eval.adapters.wav2vec2_ctc", "Wav2Vec2CTC"),
     "nemo_asr": ("mlasr_eval.adapters.nemo_asr", "NemoASR"),
+    "tinyasr": ("mlasr_eval.adapters.tinyasr", "TinyASR"),
 }
 
 DEFAULT_PLAN = ["whisper-v2", "fw-v2-int8", "indicconformer-ctc", "koyal", "mms-1b-all", "vrclc-medium",

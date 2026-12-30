@@ -1,0 +1,24 @@
+{
+  "tag": "whisper-v2",
+  "model_id": "sajilck/whisper-small-malayalam-v2",
+  "model_src": "/kaggle/input/mal-whisper-v2-model/whisper-small-malayalam-v2/checkpoint-10000",
+  "n_clips": 2453,
+  "dev_sha256": "46915b890988150ac6f83ea62626c70d37424ff7956c8e86d47046a710f24c1b",
+  "decoding": {
+    "num_beams": 1,
+    "do_sample": false,
+    "max_new_tokens": 444,
+    "language": "ml",
+    "task": "transcribe",
+    "dtype": "float32"
+  },
+  "generation_config_borrowed_from": null,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "decode_seconds": 5288.4,
+  "total_seconds": 5557.8,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "max_n_tokens_seen": 444,
+  "clips_at_max_tokens": 43
+}

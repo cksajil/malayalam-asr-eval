@@ -1,6 +1,6 @@
 """Whisper via Hugging Face Transformers, FP32, greedy — the reference setup of the published numbers.
 
-max_new_tokens defaults to 444: Malayalam needs ~27 Whisper tokens per second of audio, and
+max_new_tokens defaults to 444: Malayalam needs 28–40 Whisper tokens per second of speech, so 444 covers about 11–16 s; and
 4 prompt tokens + 444 = 448, Whisper's decoder limit. The old 225 cap silently truncated
 clips longer than ~9 s (Part 3 of the blog series).
 """

@@ -72,7 +72,7 @@ benefit from having seen these corpora.
   It is the only model here that is both accurate and real-time on this hardware.
 - **Optimising autoregressive Whisper isn't enough.** CTranslate2 int8 makes v2 1.9× faster for 1.5
   WER points, but it is still slower than real time (RTF 1.22). Whisper's cost grows with the number
-  of tokens, and its tokenizer needs ~27 tokens per second of Malayalam speech.
+  of tokens, and its tokenizer needs 28–40 tokens per second of Malayalam speech, depending on the corpus.
 - **Overlap with training data distorts rankings.** vrclc medium scores 0.0% WER on SMC, 8.4% on
   OpenSLR 63 and 16.1% on IMaSC, the corpora it was trained on, but 62–70% on Shrutilipi and Common
   Voice. Its headline 39.7% becomes 52.9% on sources it hasn't seen.
@@ -118,7 +118,7 @@ RTF, latency, peak RAM, hardware and library versions).
 - **Scoring:** corpus WER = Σ(S+D+I) / Σ(reference words) with jiwer; CER on normalised text with
   spaces removed; 95% CI from a 1,000-sample utterance bootstrap with a fixed seed.
 - **Decoding:** greedy everywhere, batch 1, no language model. Whisper models use
-  `max_new_tokens=444`: Malayalam needs ~27 Whisper tokens per second of audio, and the usual
+  `max_new_tokens=444`: Malayalam needs 28–40 Whisper tokens per second of speech (28 on the earlier test sample, 40 on the Shrutilipi dev set), so 444 tokens covers about 11–16 s and the usual
   225 cap silently truncated clips longer than ~9 s
   ([Part 3](https://intuitivetutorial.com/2026/10/11/part-3-retraining-my-malayalam-asr-model-and-a-bug-in-my-own-evaluation/)).
   `Near cap` counts clips whose output reached the cap; it should be 0.

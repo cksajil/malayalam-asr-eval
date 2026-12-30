@@ -1,0 +1,138 @@
+{
+  "n_clips": 2453,
+  "ref_words": 22191,
+  "errors": 6481,
+  "WER": 0.2920553377495381,
+  "CER": 0.05039303033135001,
+  "raw_WER": 0.2927312874588797,
+  "norm_WER": 0.2920553377495381,
+  "punct_and_space_WER_pts": 0.06759497093415945,
+  "word_error_categories": {
+    "real_sub": {
+      "count": 2960,
+      "WER_pts": 13.338740931008067,
+      "share_of_errors": 0.4567196420305508
+    },
+    "split_join": {
+      "count": 1514,
+      "WER_pts": 6.822585732954802,
+      "share_of_errors": 0.2336059250115723
+    },
+    "deletion": {
+      "count": 724,
+      "WER_pts": 3.262583930422243,
+      "share_of_errors": 0.11171115568585095
+    },
+    "near_char": {
+      "count": 723,
+      "WER_pts": 3.2580775990266324,
+      "share_of_errors": 0.11155685850948928
+    },
+    "insertion": {
+      "count": 372,
+      "WER_pts": 1.67635527916723,
+      "share_of_errors": 0.0573985496065422
+    },
+    "number": {
+      "count": 179,
+      "WER_pts": 0.8066333198143392,
+      "share_of_errors": 0.027619194568739392
+    },
+    "encoding": {
+      "count": 9,
+      "WER_pts": 0.0405569825604975,
+      "share_of_errors": 0.0013886745872550533
+    }
+  },
+  "cer_by_utterance_class": {
+    "cap_hit": {
+      "clips": 43,
+      "CER_share": 0.16154955697506698,
+      "share_of_char_edits": 0.16154955697506698
+    },
+    "exact": {
+      "clips": 512,
+      "CER_share": 0.0,
+      "share_of_char_edits": 0.0
+    },
+    "loop": {
+      "clips": 1,
+      "CER_share": 0.0003090871625798475,
+      "share_of_char_edits": 0.0003090871625798475
+    },
+    "number": {
+      "clips": 264,
+      "CER_share": 0.12703482382031733,
+      "share_of_char_edits": 0.12703482382031733
+    },
+    "other": {
+      "clips": 1633,
+      "CER_share": 0.7111065320420359,
+      "share_of_char_edits": 0.7111065320420359
+    }
+  },
+  "per_source": {
+    "commonvoice": {
+      "clips": 73,
+      "ref_words": 300,
+      "WER": 0.37333333333333335,
+      "CER": 0.06752537080405933,
+      "raw_WER": 0.41333333333333333,
+      "WER_pts_by_cat": {
+        "deletion": 4.333333333333333,
+        "encoding": 2.6666666666666665,
+        "insertion": 2.0,
+        "near_char": 4.333333333333333,
+        "number": 0.3333333333333333,
+        "real_sub": 19.666666666666668,
+        "split_join": 4.0
+      },
+      "truncated": 0,
+      "cap_hit": 0,
+      "loops": 0,
+      "empty": 0
+    },
+    "indictts": {
+      "clips": 76,
+      "ref_words": 516,
+      "WER": 0.31976744186046513,
+      "CER": 0.03659043659043659,
+      "raw_WER": 0.32558139534883723,
+      "WER_pts_by_cat": {
+        "deletion": 2.7131782945736433,
+        "insertion": 3.10077519379845,
+        "near_char": 4.069767441860465,
+        "number": 1.744186046511628,
+        "real_sub": 14.34108527131783,
+        "split_join": 6.007751937984496
+      },
+      "truncated": 0,
+      "cap_hit": 0,
+      "loops": 0,
+      "empty": 0
+    },
+    "shrutilipi": {
+      "clips": 2304,
+      "ref_words": 21375,
+      "WER": 0.2902456140350877,
+      "CER": 0.05051448438191693,
+      "raw_WER": 0.2902456140350877,
+      "WER_pts_by_cat": {
+        "deletion": 3.2608187134502926,
+        "encoding": 0.004678362573099415,
+        "insertion": 1.6374269005847952,
+        "near_char": 3.223391812865497,
+        "number": 0.7906432748538011,
+        "real_sub": 13.225730994152046,
+        "split_join": 6.88187134502924
+      },
+      "truncated": 0,
+      "cap_hit": 43,
+      "loops": 1,
+      "empty": 0
+    }
+  },
+  "macro_WER_over_sources": 0.32778212974296206,
+  "near_cap_clips": 43,
+  "label": "whisper-v2-tf4463"
+}

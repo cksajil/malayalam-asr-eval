@@ -29,6 +29,15 @@ def norm_ml(s) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def norm_canon(s) -> str:
+    """Canonical view: norm_ml after mlasr_eval.canonical (old chillu encoding and joiners removed).
+
+    Added in 0.2.0 as a second view; the headline score still uses norm_ml.
+    """
+    from .canonical import canonical
+    return norm_ml(canonical(s))
+
+
 def match_key(s) -> str:
     """Key used to match own_corpus_test_clean.csv rows to the HF test split."""
     return re.sub(r"\s+", " ", unicodedata.normalize("NFC", str(s))).strip()

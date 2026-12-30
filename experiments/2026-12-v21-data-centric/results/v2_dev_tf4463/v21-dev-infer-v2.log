@@ -1,0 +1,66 @@
+[{"stream_name":"stderr","time":40.347194832,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":40.347243074,"data":"I0000 00:00:1796557561.413222       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":66.028939715,"data":"dev rows: 2453  sha256: 46915b890988150ac6f83ea62626c70d37424ff7956c8e86d47046a710f24c1b\n"}
+,{"stream_name":"stdout","time":66.030916165,"data":"source\n"}
+,{"stream_name":"stdout","time":66.030938051,"data":"shrutilipi     2304\n"}
+,{"stream_name":"stdout","time":66.030943622,"data":"indictts         76\n"}
+,{"stream_name":"stdout","time":66.030947784,"data":"commonvoice      73\n"}
+,{"stream_name":"stdout","time":66.48394523,"data":"loading weights from /kaggle/input/mal-whisper-v2-model/whisper-small-malayalam-v2/checkpoint-10000\n"}
+,{"stream_name":"stdout","time":179.707220083,"data":"model on cuda, load 133s\n"}
+,{"stream_name":"stderr","time":179.932956686,"data":"The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.\n"}
+,{"stream_name":"stdout","time":400.262327562,"data":"100/2453  3.7 min\n"}
+,{"stream_name":"stdout","time":596.724902029,"data":"200/2453  7.0 min\n"}
+,{"stream_name":"stdout","time":803.697338144,"data":"300/2453  10.4 min\n"}
+,{"stream_name":"stdout","time":1003.841558064,"data":"400/2453  13.7 min\n"}
+,{"stream_name":"stdout","time":1213.267718048,"data":"500/2453  17.2 min\n"}
+,{"stream_name":"stdout","time":1416.412190569,"data":"600/2453  20.6 min\n"}
+,{"stream_name":"stdout","time":1618.281394227,"data":"700/2453  24.0 min\n"}
+,{"stream_name":"stdout","time":1819.915273617,"data":"800/2453  27.3 min\n"}
+,{"stream_name":"stdout","time":2018.817046375,"data":"900/2453  30.7 min\n"}
+,{"stream_name":"stdout","time":2208.385730319,"data":"1000/2453  33.8 min\n"}
+,{"stream_name":"stdout","time":2399.875000198,"data":"1100/2453  37.0 min\n"}
+,{"stream_name":"stdout","time":2611.521842508,"data":"1200/2453  40.5 min\n"}
+,{"stream_name":"stdout","time":2815.409721153,"data":"1300/2453  43.9 min\n"}
+,{"stream_name":"stdout","time":3023.932174895,"data":"1400/2453  47.4 min\n"}
+,{"stream_name":"stdout","time":3223.767481036,"data":"1500/2453  50.7 min\n"}
+,{"stream_name":"stdout","time":3421.903338823,"data":"1600/2453  54.0 min\n"}
+,{"stream_name":"stdout","time":3619.949911512,"data":"1700/2453  57.3 min\n"}
+,{"stream_name":"stdout","time":3822.452739252,"data":"1800/2453  60.7 min\n"}
+,{"stream_name":"stdout","time":4022.36916203,"data":"1900/2453  64.0 min\n"}
+,{"stream_name":"stdout","time":4210.957504013,"data":"2000/2453  67.2 min\n"}
+,{"stream_name":"stdout","time":4402.609750107,"data":"2100/2453  70.4 min\n"}
+,{"stream_name":"stdout","time":4605.434714662,"data":"2200/2453  73.8 min\n"}
+,{"stream_name":"stdout","time":4799.690025712,"data":"2300/2453  77.0 min\n"}
+,{"stream_name":"stdout","time":5008.443594591,"data":"2400/2453  80.5 min\n"}
+,{"stream_name":"stdout","time":5110.654697289,"data":"2453/2453  82.2 min\n"}
+,{"stream_name":"stdout","time":5110.686576537,"data":"{\n"}
+,{"stream_name":"stdout","time":5110.686611547,"data":"  \"tag\": \"whisper-v2-tf4463\",\n"}
+,{"stream_name":"stdout","time":5110.686617601,"data":"  \"model_id\": \"sajilck/whisper-small-malayalam-v2\",\n"}
+,{"stream_name":"stdout","time":5110.686622149,"data":"  \"model_src\": \"/kaggle/input/mal-whisper-v2-model/whisper-small-malayalam-v2/checkpoint-10000\",\n"}
+,{"stream_name":"stdout","time":5110.686635557,"data":"  \"n_clips\": 2453,\n"}
+,{"stream_name":"stdout","time":5110.686654005,"data":"  \"dev_sha256\": \"46915b890988150ac6f83ea62626c70d37424ff7956c8e86d47046a710f24c1b\",\n"}
+,{"stream_name":"stdout","time":5110.686658227,"data":"  \"decoding\": {\n"}
+,{"stream_name":"stdout","time":5110.686661572,"data":"    \"num_beams\": 1,\n"}
+,{"stream_name":"stdout","time":5110.686665226,"data":"    \"do_sample\": false,\n"}
+,{"stream_name":"stdout","time":5110.686668981,"data":"    \"max_new_tokens\": 444,\n"}
+,{"stream_name":"stdout","time":5110.686686717,"data":"    \"language\": \"ml\",\n"}
+,{"stream_name":"stdout","time":5110.686691539,"data":"    \"task\": \"transcribe\",\n"}
+,{"stream_name":"stdout","time":5110.686695587,"data":"    \"dtype\": \"float32\"\n"}
+,{"stream_name":"stdout","time":5110.686698977,"data":"  },\n"}
+,{"stream_name":"stdout","time":5110.686702093,"data":"  \"generation_config_borrowed_from\": null,\n"}
+,{"stream_name":"stdout","time":5110.686705502,"data":"  \"device\": \"cuda\",\n"}
+,{"stream_name":"stdout","time":5110.686709416,"data":"  \"gpu\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":5110.686713651,"data":"  \"decode_seconds\": 4931.0,\n"}
+,{"stream_name":"stdout","time":5110.686717726,"data":"  \"total_seconds\": 5063.6,\n"}
+,{"stream_name":"stdout","time":5110.686721066,"data":"  \"torch\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":5110.686724396,"data":"  \"transformers\": \"4.46.3\",\n"}
+,{"stream_name":"stdout","time":5110.686727707,"data":"  \"max_n_tokens_seen\": 444,\n"}
+,{"stream_name":"stdout","time":5110.686731061,"data":"  \"clips_at_max_tokens\": 43\n"}
+,{"stream_name":"stdout","time":5110.686734362,"data":"}\n"}
+,{"stream_name":"stderr","time":5118.865411272,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5118.865450798,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5119.06813029,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5119.0681646,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5119.842315649,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5120.359210616,"data":"[NbConvertApp] Writing 312615 bytes to __results__.html\n"}
+]

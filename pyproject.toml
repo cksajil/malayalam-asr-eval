@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "malayalam-asr-eval"
-version = "0.1.0"
+version = "0.2.0"
 description = "Leakage-free Malayalam ASR evaluation: WER/CER per source and CPU speed on 2 cores"
 readme = "README.md"
 license = { text = "MIT" }

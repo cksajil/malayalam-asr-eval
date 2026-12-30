@@ -16,7 +16,7 @@ import jiwer
 import numpy as np
 import pandas as pd
 
-from .normalize import has_number, norm_ml, norm_raw
+from .normalize import has_number, norm_canon, norm_ml, norm_raw
 
 SEED = 42
 
@@ -47,21 +47,27 @@ def is_loop(text: str, min_rep: int = 4) -> bool:
     return False
 
 
-def score(df: pd.DataFrame) -> pd.DataFrame:
-    """Add per-utterance error counts to a frame with `ref` and `hyp` columns."""
+def score(df: pd.DataFrame, canonical: bool = False) -> pd.DataFrame:
+    """Add per-utterance error counts to a frame with `ref` and `hyp` columns.
+
+    canonical=False (default, the published leaderboard view): the headline `norm_*` counts use
+    norm_ml. canonical=True: the same columns use norm_canon (old chillu encoding and joiners
+    removed on both reference and hypothesis). The raw view is the same in both cases.
+    """
+    norm = norm_canon if canonical else norm_ml
     df = df.copy().reset_index(drop=True)
     df["hyp"] = df["hyp"].fillna("").astype(str)
-    for tag, f in (("raw", norm_raw), ("norm", norm_ml)):
+    for tag, f in (("raw", norm_raw), ("norm", norm)):
         c = pd.DataFrame([utt_counts(f(r), f(h)) for r, h in zip(df.ref, df.hyp)]).add_prefix(f"{tag}_")
         df = pd.concat([df, c], axis=1)
-    cc = pd.DataFrame([char_counts(norm_ml(r), norm_ml(h)) for r, h in zip(df.ref, df.hyp)])
+    cc = pd.DataFrame([char_counts(norm(r), norm(h)) for r, h in zip(df.ref, df.hyp)])
     df = pd.concat([df, cc], axis=1)
     df["wer_utt"] = (df.norm_S + df.norm_D + df.norm_I) / df.norm_N.clip(lower=1)
-    df["is_empty"] = df.hyp.map(lambda s: not norm_ml(s))
-    df["loop"] = df.hyp.map(lambda s: is_loop(norm_ml(s)))
+    df["is_empty"] = df.hyp.map(lambda s: not norm(s))
+    df["loop"] = df.hyp.map(lambda s: is_loop(norm(s)))
     df["has_number"] = [has_number(r) or has_number(h) for r, h in zip(df.ref, df.hyp)]
-    df["len_ratio"] = (df.hyp.map(lambda s: len(norm_ml(s).split()))
-                       / df.ref.map(lambda s: len(norm_ml(s).split())).clip(lower=1))
+    df["len_ratio"] = (df.hyp.map(lambda s: len(norm(s).split()))
+                       / df.ref.map(lambda s: len(norm(s).split())).clip(lower=1))
     return df
 
 
