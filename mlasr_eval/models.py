@@ -39,7 +39,7 @@ MODELS: dict[str, dict] = {
     "tinyasr-ml": dict(
         adapter="tinyasr", model_id="TelegramMessenger/TinyASR", kwargs=dict(lang="ml", beam=1),
         role="competitor (tiny on-device engine, CPU)", params="INT4 Zipformer, ~37 MiB shared tzf",
-        license="Apache-2.0", overlap_sources=[],
+        license="Apache-2.0", overlap_unknown=True,
         overlap="dkaraush/tinyasr, Apache-2.0. Malayalam is one language of the shared ta-te-kn-ml checkpoint "
                 "(Tamil, Telugu, Kannada, Malayalam). The README says the models are trained mainly on YODAS v3 "
                 "(CC BY 3.0) and lists no per-language training breakdown, so overlap with any of our sources "

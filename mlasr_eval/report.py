@@ -52,6 +52,9 @@ def overlap_sources(s: dict) -> set:
 
 def unseen_wer(s: dict, results_dir: str, subset: str):
     """Corpus WER after dropping clips from sources in the model's own training data."""
+    from .models import MODELS
+    if MODELS.get(s.get("registry_entry", s["model"]), {}).get("overlap_unknown"):
+        return None, None   # training data not published: an unseen-sources figure would be a guess
     flagged = overlap_sources(s)
     if not flagged:
         return s["overall"]["WER"], s["overall"]["n_clips"]
@@ -96,7 +99,7 @@ def tables(summaries: list[dict], results_dir: str = "results",
             "Speed vs v2": (lambda v: "" if v is None else f"{v:.2f}")(speed_vs_v2(s, ref)),
             "RTF": round(o["RTF"], 2), "RTFx": round(o["RTFx"], 2) if o.get("RTFx") else None,
             "p90 latency s": round(o["latency_p90_s"], 2),
-            "Peak RAM GB": round(sp["peak_rss_MB"] / 1000, 2),
+            "Peak RAM GB": round(sp["peak_rss_MB"] / 1000, 2) if sp.get("peak_rss_MB") is not None else None,
             "Near cap": o.get("near_cap", 0),
             "Max tokens": (f"{sp['max_tokens_seen']} ({sp.get('clips_at_max_tokens', '?')}×)"
                            if sp.get("max_tokens_seen") not in (None, -1) else "–"),
