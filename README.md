@@ -26,6 +26,7 @@ won't reach most of the people Malayalam ASR is for.
 | `mms-1b-all` | facebook/mms-1b-all (`mal` adapter) | wav2vec2 CTC |
 | `kavya-small` | kavyamanohar/whisper-small-malayalam | Transformers FP32 |
 | `vrclc-medium` | vrclc/Whisper-medium-Malayalam | Transformers FP32 (gated: request access) |
+| `tinyasr-ml` | TelegramMessenger/TinyASR (`ta-te-kn-ml` checkpoint) | tinyasr C API via ctypes (build the shim, see `mlasr_eval/adapters/tinyasr_shim.c`) |
 
 Optional: `whisper-v1`, `indicconformer-rnnt`, `xlsr-ml-shawn`. Parakeet and Nemotron were
 checked and don't support Malayalam. Details, and which models may have trained on the same
@@ -42,10 +43,16 @@ cores, batch 1, greedy decoding. Full tables, per-source numbers and per-clip ou
 | IndicConformer 600M, CTC | **30.1** (27.2–33.3) | **4.0** | 29.7 / 3.9 | 31.3 | **13.8×** | **0.14** | 3.9 GB |
 | Koyal 120M (Adalat AI), NeMo TDT | 30.3 (27.1–33.7) | 6.0 | **28.3** / 4.0 | –⁶ | 12.6× | 0.17 | **2.1 GB** |
 | whisper-small-malayalam-v2 | 31.2 (27.9–34.6) | **4.0** | 31.1 / 4.0 | 31.2 | 1.0× | 2.28 | 2.4 GB |
+| tinyasr (INT4 Zipformer, ta-te-kn-ml) | 32.4 (29.0–35.6) | 6.5 | 31.7 / 5.1 | –⁷ | – | 0.08 | –⁸ |
 | v2, CTranslate2 int8 | 32.7 (29.6–36.1) | 4.2 | 32.7 / 4.1 | 32.7 | 1.9× | 1.22 | 2.6 GB⁴ |
 | vrclc/Whisper-medium-Malayalam | 39.7 (33.1–47.3) | 10.1 | 40.9 / 10.8 | 52.9 | 0.35× | 6.58 | 5.2 GB |
 | MMS-1b-all (wav2vec2 CTC) | 52.5 (49.0–56.1) | 9.2 | 51.7 / 8.2 | 51.5 | 2.2× | 0.86 | 8.8 GB |
 | kavyamanohar/whisper-small-malayalam | 87.0 (82.4–93.7) | 29.2 | 88.1 / 29.3 | 88.8 | 0.84× | 2.30 | 2.5 GB |
+
+⁷ tinyasr's training data (mainly YODAS v3, YouTube audio) is not published by source, so overlap with our
+test sets is unknown and no unseen-sources figure is given. Its Malayalam checkpoint is shared with three
+other languages. Ran on Kaggle CPU (4 threads), so speed is not compared with v2 here (RTFx 12.7).
+⁸ Not recorded for this run.
 
 ¹ WER after dropping clips from corpora in that model's own published training data: the fair
 column for third-party models (see [docs/MODELS.md](docs/MODELS.md)).
@@ -73,6 +80,12 @@ benefit from having seen these corpora.
 - **Optimising autoregressive Whisper isn't enough.** CTranslate2 int8 makes v2 1.9× faster for 1.5
   WER points, but it is still slower than real time (RTF 1.22). Whisper's cost grows with the number
   of tokens, and its tokenizer needs 28–40 tokens per second of Malayalam speech, depending on the corpus.
+- **A tiny INT4 engine is about 2 WER points behind v2 on our dev set.** tinyasr (ta-te-kn-ml, ~37 MiB,
+  CPU, RTFx 12.7) scores 31.6% WER on the 2,453 dev clips vs v2's 29.2% (paired difference +2.4 points,
+  95% CI +1.7 to +3.1). On the 231 leaderboard clips the gap is +1.2 points (CI −1.6 to +4.3), not
+  significant. Its CER is about 2 points higher, so its errors are more than spelling variants.
+  The published FLEURS and Common Voice numbers from its README are not comparable with these (different
+  test sets and normalisation). Details: [docs/v2.1_tinyasr_comparison.md](docs/v2.1_tinyasr_comparison.md).
 - **Overlap with training data distorts rankings.** vrclc medium scores 0.0% WER on SMC, 8.4% on
   OpenSLR 63 and 16.1% on IMaSC, the corpora it was trained on, but 62–70% on Shrutilipi and Common
   Voice. Its headline 39.7% becomes 52.9% on sources it hasn't seen.
