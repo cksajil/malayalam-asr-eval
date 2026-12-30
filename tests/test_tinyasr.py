@@ -12,7 +12,7 @@ def test_registry_entry_and_engine_mapping():
     assert spec["kwargs"] == {"lang": "ml", "beam": 1}
     assert models.ADAPTERS["tinyasr"] == ("mlasr_eval.adapters.tinyasr", "TinyASR")
     # Overlap is unknown, so no source is claimed as seen or unseen.
-    assert spec["overlap_sources"] == []
+    assert spec.get("overlap_unknown") is True and "overlap_sources" not in spec
 
 
 def test_build_passes_language_and_beam_through(monkeypatch, tmp_path):

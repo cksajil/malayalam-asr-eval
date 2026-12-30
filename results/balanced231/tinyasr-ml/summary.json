@@ -1,0 +1,121 @@
+{
+  "model": "tinyasr-ml",
+  "registry_entry": "tinyasr-ml",
+  "model_id": "TelegramMessenger/TinyASR",
+  "role": "competitor (tiny on-device engine, CPU)",
+  "params": "INT4 Zipformer, ~37 MiB shared tzf",
+  "subset": "balanced231",
+  "overlap_note": "dkaraush/tinyasr, Apache-2.0. Malayalam is one language of the shared ta-te-kn-ml checkpoint (Tamil, Telugu, Kannada, Malayalam). The README says the models are trained mainly on YODAS v3 (CC BY 3.0) and lists no per-language training breakdown, so overlap with any of our sources cannot be ruled out or confirmed. Its own README table reports FLEURS and Common Voice 17 numbers, which we have not checked.",
+  "overrides": null,
+  "overall": {
+    "n_clips": 231,
+    "audio_min": 18.64,
+    "WER": 0.3238095238095238,
+    "WER_CI95": [
+      0.2895495137731975,
+      0.35600587075158086
+    ],
+    "WER_raw": 0.4713896457765668,
+    "CER": 0.06511131442512962,
+    "sub": 0.22789115646258504,
+    "del": 0.0380952380952381,
+    "ins": 0.05782312925170068,
+    "WER_nodigit": 0.31746031746031744,
+    "CER_nodigit": 0.0508414526129318,
+    "nodigit_n_clips": 198,
+    "nodigit_excluded": 33,
+    "exact_match": 0.27705627705627706,
+    "empty": 0,
+    "loops": 0,
+    "RTF": 0.07875597831750068,
+    "RTFx": 12.69744876977531,
+    "latency_p50_s": 0.3490274770001633,
+    "latency_p90_s": 0.6100887469999634,
+    "latency_max_s": 0.9588827480001784,
+    "near_cap": 0
+  },
+  "per_source": {
+    "commonvoice": {
+      "n": 50,
+      "WER": 0.3717948717948718,
+      "CER": 0.08138351983723296,
+      "WER_CI95": [
+        0.2793374476013042,
+        0.4644497821857189
+      ],
+      "RTF": 0.07859275176203895
+    },
+    "imasc": {
+      "n": 44,
+      "WER": 0.391304347826087,
+      "CER": 0.07198641765704585,
+      "WER_CI95": [
+        0.31463920241825893,
+        0.4770702927814235
+      ],
+      "RTF": 0.07754571813269662
+    },
+    "indictts": {
+      "n": 50,
+      "WER": 0.2508038585209003,
+      "CER": 0.04106194690265487,
+      "WER_CI95": [
+        0.18808777429467086,
+        0.32336320754716974
+      ],
+      "RTF": 0.0787054847850315
+    },
+    "openslr63": {
+      "n": 32,
+      "WER": 0.26506024096385544,
+      "CER": 0.049693669162695714,
+      "WER_CI95": [
+        0.17961989927429908,
+        0.36975687103594074
+      ],
+      "RTF": 0.07751457551895874
+    },
+    "shrutilipi": {
+      "n": 50,
+      "WER": 0.32727272727272727,
+      "CER": 0.07667900581702802,
+      "WER_CI95": [
+        0.2622911029762852,
+        0.3944517543859649
+      ],
+      "RTF": 0.08134326882473765
+    },
+    "smc": {
+      "n": 5,
+      "WER": 0.3,
+      "CER": 0.023255813953488372,
+      "RTF": 0.07994544608151281
+    }
+  },
+  "speed": {
+    "load_s": null,
+    "cold_first_clip_s": null,
+    "warmup_calls": 0,
+    "peak_rss_MB": null,
+    "max_tokens_seen": null,
+    "clips_at_max_tokens": null,
+    "audio_s": 1118.1,
+    "decode_s": 88.1,
+    "rtfx": 12.7
+  },
+  "adapter": {
+    "family": "tinyasr",
+    "beam": 1,
+    "lang": "ml",
+    "engine": "tinyasr C API (file mode), CPU"
+  },
+  "hardware": {
+    "kaggle_run": "tinyasr-ml",
+    "threads": 4,
+    "note": "run on Kaggle CPU, not the laptop; speed not comparable with local runs"
+  },
+  "date": "2026-12-30",
+  "session": "kaggle",
+  "warnings": [],
+  "ingested_from": "tinyasr-ml_231_per_utterance.csv"
+}
